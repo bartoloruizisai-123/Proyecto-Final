@@ -1,0 +1,91 @@
+{
+  "usuarios": [
+    {
+      "nombre": "Armin Admin",
+      "email": "admin@example.com",
+      "password": "admin123",
+      "role": "admin",
+      "avatar": null
+    },
+    {
+      "nombre": "Juan Usuario",
+      "email": "usuario@example.com",
+      "password": "user123",
+      "role": "user",
+      "avatar": null
+    }
+  ],
+  "productos": [
+    {
+      "nombre": "Camiseta Premium",
+      "descripcion": "Camiseta de algodón 100% con diseño moderno",
+      "precio": 29.99,
+      "stock": 50,
+      "categoria": "Hombre"
+    },
+    {
+      "nombre": "Jeans Clásicos",
+      "descripcion": "Jeans azul oscuro, corte recto",
+      "precio": 79.99,
+      "stock": 30,
+      "categoria": "Hombre"
+    },
+    {
+      "nombre": "Vestido de Verano",
+      "descripcion": "Vestido ligero y cómodo para verano",
+      "precio": 45.99,
+      "stock": 25,
+      "categoria": "Mujer"
+    },
+    {
+      "nombre": "Chaqueta de Cuero",
+      "descripcion": "Chaqueta de cuero genuino con forro",
+      "precio": 159.99,
+      "stock": 15,
+      "categoria": "Mujer"
+    },
+    {
+      "nombre": "Zapatillas Deportivas",
+      "descripcion": "Zapatillas cómodas para correr",
+      "precio": 89.99,
+      "stock": 40,
+      "categoria": "Accesorios"
+    },
+    {
+      "nombre": "Gorro Invierno",
+      "descripcion": "Gorro de lana cálido para invierno",
+      "precio": 19.99,
+      "stock": 60,
+      "categoria": "Accesorios"
+    },
+    {
+      "nombre": "Pantalones Niño",
+      "descripcion": "Pantalones confortables para niños",
+      "precio": 34.99,
+      "stock": 35,
+      "categoria": "Niños"
+    },
+    {
+      "nombre": "Camiseta Niño",
+      "descripcion": "Camiseta colorida con estampado",
+      "precio": 19.99,
+      "stock": 50,
+      "categoria": "Niños"
+    }
+  ],
+  "instrucciones": {
+    "como_usar": "Este archivo JSON contiene datos de ejemplo para la base de datos",
+    "pasos": [
+      "1. Abre MongoDB Atlas",
+      "2. En la base de datos 'tienda', crea colecciones para 'usuarios', 'productos', 'clientes'",
+      "3. Importa los datos de usuarios y productos desde este archivo",
+      "4. O copia manualmente los datos desde MongoDB Compass"
+    ],
+    "notas": [
+      "Las contraseñas deben coincidir exactamente con las del sistema",
+      "El archivo avatar es null porque no hay archivos cargados",
+      "Los precios y stocks pueden ser modificados según sea necesario",
+      "Los usuarios de prueba pueden login inmediatamente después de importar"
+    ]
+  }
+}

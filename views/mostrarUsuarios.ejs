@@ -1,0 +1,272 @@
+<%- include("templates/header.ejs", {titulo: "Usuarios", user: user}) %>
+<style>
+    :root {
+        --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --gradient-warning: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .usuarios-header {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .usuarios-header h1 {
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+        .tabla-usuarios {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .tabla-usuarios thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tabla-usuarios thead th {
+            border: none;
+            font-weight: 600;
+            padding: 1.2rem !important;
+        }
+
+        .tabla-usuarios tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s ease;
+        }
+
+        .tabla-usuarios tbody tr:hover {
+            background: #f8f9ff;
+        }
+
+        .tabla-usuarios td {
+            padding: 1rem !important;
+            vertical-align: middle;
+        }
+
+        .avatar-img {
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #eee;
+            transition: transform 0.2s ease;
+        }
+
+        .avatar-img:hover {
+            transform: scale(1.1);
+        }
+
+        .badge-rol {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .badge-admin {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .badge-user {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            color: white;
+        }
+
+        .btn-action {
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            border: none;
+            margin: 0.2rem;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-ver {
+            background: var(--gradient-primary);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-editar {
+            background: #ffc107;
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-cambiar {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            color: white;
+        }
+
+        .btn-borrar {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .btn-nuevo {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-nuevo:hover {
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+<main class="container my-5" id="maincontent" tabindex="-1">
+    <div class="usuarios-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1><i class="bi bi-people-fill"></i> Gestión de Usuarios</h1>
+                <p class="mb-0" style="opacity: 0.9;">Administra los usuarios del sistema</p>
+            </div>
+            <a href="/nuevoUsuario" class="btn btn-nuevo">
+                <i class="bi bi-person-plus-fill"></i> Nuevo Usuario
+            </a>
+        </div>
+    </div>
+
+    <% if (usuarios && usuarios.length > 0) { %>
+        <div class="tabla-usuarios">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 80px;">Avatar</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Email</th>
+                        <th scope="col" style="width: 120px;">Rol</th>
+                        <th scope="col" class="text-end" style="width: 300px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% usuarios.forEach(usuario => { %>
+                        <tr>
+                            <td>
+                                <% if (usuario.avatar) { %>
+                                    <img src="/uploads/<%= usuario.avatar %>" alt="Avatar de <%= usuario.nombre %>" class="avatar-img" width="48" height="48">
+                                <% } else { %>
+                                    <div style="width: 48px; height: 48px; background: #e0e0e0; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <i class="bi bi-person-fill" style="color: #999;"></i>
+                                    </div>
+                                <% } %>
+                            </td>
+                            <td>
+                                <strong><%= usuario.nombre %></strong>
+                            </td>
+                            <td>
+                                <code><%= usuario.email %></code>
+                            </td>
+                            <td>
+                                <span class="badge-rol <%= usuario.role === 'admin' ? 'badge-admin' : 'badge-user' %>">
+                                    <% if (usuario.role === 'admin') { %>
+                                        👑 Admin
+                                    <% } else { %>
+                                        👤 Usuario
+                                    <% } %>
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <a href="/perfil/<%= usuario._id %>" class="btn btn-action btn-ver" title="Ver perfil">
+                                    <i class="bi bi-eye-fill"></i> Ver
+                                </a>
+                                <a href="/editarUsuario/<%= usuario._id %>" class="btn btn-action btn-editar" title="Editar usuario">
+                                    <i class="bi bi-pencil-fill"></i> Editar
+                                </a>
+                                <% if (user.role === 'admin') { %>
+                                    <button class="btn btn-action btn-cambiar" onclick="cambiarRol('<%= usuario._id %>', '<%= usuario.nombre %>', '<%= usuario.role %>')" title="Cambiar rol">
+                                        <i class="bi bi-shield-lock-fill"></i> Rol
+                                    </button>
+                                    <a href="/borrarUsuario/<%= usuario._id %>" class="btn btn-action btn-borrar" onclick="return confirm('¿Eliminar a <%= usuario.nombre %>? Esta acción no se puede deshacer.')" title="Eliminar usuario">
+                                        <i class="bi bi-trash-fill"></i> Borrar
+                                    </a>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    <% } else { %>
+        <div class="empty-state">
+            <i class="bi bi-people-slash"></i>
+            <h3>No hay usuarios registrados</h3>
+            <p class="text-muted">Crea el primer usuario para comenzar</p>
+            <a href="/nuevoUsuario" class="btn btn-nuevo mt-3">
+                <i class="bi bi-person-plus-fill"></i> Crear Usuario
+            </a>
+        </div>
+    <% } %>
+
+    <div class="mt-4">
+        <a href="/home" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left"></i> Volver al Inicio
+        </a>
+    </div>
+</main>
+
+<script>
+    function cambiarRol(usuarioId, usuarioNombre, rolActual) {
+        const nuevoRol = rolActual === 'admin' ? 'user' : 'admin';
+        const titulo = nuevoRol === 'admin' ? 'promover a Administrador' : 'reducir a Usuario';
+        
+        if (confirm(`¿Deseas ${titulo} a ${usuarioNombre}?`)) {
+            fetch(`/admin/cambiarRol/${usuarioId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ nuevoRol: nuevoRol })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('✓ ' + data.message);
+                    location.reload();
+                } else {
+                    alert('❌ Error: ' + data.error);
+                }
+            })
+            .catch(error => {
+                alert('Error: ' + error.message);
+            });
+        }
+    }
+</script>
+
+<%- include("templates/footer.ejs") %>

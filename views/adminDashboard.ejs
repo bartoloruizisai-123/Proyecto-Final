@@ -1,0 +1,306 @@
+<%- include("templates/header.ejs", {titulo: "Panel Administrativo", user: user}) %>
+<style>
+    :root {
+        --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --gradient-success: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        --gradient-warning: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        --gradient-info: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+    }
+
+    .admin-header {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 3rem 0;
+            margin-bottom: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .admin-header h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 0;
+        }
+
+        .welcome-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .admin-card-icon {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .admin-card-primary .admin-card-icon {
+            background: var(--gradient-primary);
+        }
+
+        .admin-card-success .admin-card-icon {
+            background: var(--gradient-success);
+        }
+
+        .admin-card-warning .admin-card-icon {
+            background: var(--gradient-warning);
+        }
+
+        .admin-card-info .admin-card-icon {
+            background: var(--gradient-info);
+        }
+
+        .admin-card-body {
+            padding: 2rem;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .admin-card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-card-text {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-card-button {
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            transition: transform 0.2s ease;
+        }
+
+        .admin-card-button:hover {
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .btn-primary-gradient {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-success-gradient {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .btn-warning-gradient {
+            background: var(--gradient-warning);
+            color: white;
+        }
+
+        .btn-info-gradient {
+            background: var(--gradient-info);
+            color: white;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid;
+            border-image: var(--gradient-primary) 1;
+        }
+    </style>
+</head>
+<body>
+<main class="container my-5" id="maincontent" tabindex="-1">
+    <div class="admin-header mb-5">
+        <h1><i class="bi bi-gear-fill"></i> Panel de Administración</h1>
+        <p>Bienvenido al área de administración del sistema</p>
+        <div class="welcome-badge">
+            <i class="bi bi-shield-check"></i> Admin: <strong><%= user.nombre || user.username %></strong>
+        </div>
+    </div>
+
+    <h2 class="section-title">Gestión Principal</h2>
+    
+    <div class="row g-4 mb-5">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="admin-card admin-card-primary">
+                <div class="admin-card-icon">
+                    <i class="bi bi-bag-fill"></i>
+                </div>
+                <div class="admin-card-body">
+                    <h5 class="admin-card-title">Productos</h5>
+                    <p class="admin-card-text">Gestiona el catálogo de productos</p>
+                    <a href="/productos" class="admin-card-button btn-primary-gradient">
+                        <i class="bi bi-arrow-right"></i> Ver Catálogo
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="admin-card admin-card-success">
+                <div class="admin-card-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <div class="admin-card-body">
+                    <h5 class="admin-card-title">Usuarios</h5>
+                    <p class="admin-card-text">Gestiona roles y permisos</p>
+                    <a href="/admin/usuarios" class="admin-card-button btn-success-gradient">
+                        <i class="bi bi-arrow-right"></i> Ver Usuarios
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="admin-card admin-card-info">
+                <div class="admin-card-icon">
+                    <i class="bi bi-plus-circle-fill"></i>
+                </div>
+                <div class="admin-card-body">
+                    <h5 class="admin-card-title">Nuevo Producto</h5>
+                    <p class="admin-card-text">Crear producto nuevo</p>
+                    <a href="/nuevoProducto" class="admin-card-button btn-info-gradient">
+                        <i class="bi bi-plus-lg"></i> Crear
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="admin-card admin-card-warning">
+                <div class="admin-card-icon">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <div class="admin-card-body">
+                    <h5 class="admin-card-title">Nuevo Usuario</h5>
+                    <p class="admin-card-text">Registrar usuario</p>
+                    <a href="/nuevoUsuario" class="admin-card-button btn-warning-gradient">
+                        <i class="bi bi-plus-lg"></i> Crear
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Estadísticas Rápidas</h2>
+    
+    <div class="stats-container mb-5">
+        <div class="stat-card">
+            <div class="stat-number">
+                <i class="bi bi-bag-check"></i>
+            </div>
+            <div class="stat-label">Productos Disponibles</div>
+            <small class="text-muted">Revisa el catálogo completo</small>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">
+                <i class="bi bi-people"></i>
+            </div>
+            <div class="stat-label">Usuarios Registrados</div>
+            <small class="text-muted">Gestiona todos los usuarios</small>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">
+                <i class="bi bi-receipt"></i>
+            </div>
+            <div class="stat-label">Transacciones</div>
+            <small class="text-muted">Historial de compras</small>
+        </div>
+    </div>
+
+    <div class="alert alert-info d-flex align-items-center" role="alert">
+        <i class="bi bi-info-circle-fill me-2" style="font-size: 1.5rem;"></i>
+        <div>
+            <strong>ℹ️ Nota:</strong> Desde este panel puedes gestionar todos los aspectos del sistema. 
+            Los cambios que realices afectarán directamente a toda la plataforma.
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a href="/home" class="btn" style="background: var(--gradient-primary); color: white; padding: 0.8rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600;">
+            <i class="bi bi-arrow-left"></i> Volver al Inicio
+        </a>
+    </div>
+</main>
+
+<%- include("templates/footer.ejs") %>
